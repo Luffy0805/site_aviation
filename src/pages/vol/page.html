@@ -1,0 +1,49 @@
+<section id="vol">
+  <h2>Comment vole un avion</h2>
+  <p class="sub">Quatre forces, une aile, trois axes, un mur du son. Tout se manipule : bouge les curseurs.</p>
+
+  <div class="blk"><h3>1 · Les quatre forces</h3>
+    <p class="vt">En vol stabilisé, la portance compense le poids et la poussée compense la traînée. La portance vaut ½ × ρ × V² × S × Cz : plus l’air est rare ou la vitesse faible, plus l’aile doit travailler (Cz grandit) jusqu’au décrochage. Choisis un avion, puis joue avec l’altitude et la vitesse.</p>
+    <div class="vz">
+      <div class="vctl"><div class="chips" id="vpre"></div>
+        <label>Altitude <b id="vhv"></b><input type="range" id="vh" min="0" max="13000" step="100" value="11000"></label>
+        <label>Vitesse vraie <b id="vvv"></b><input type="range" id="vv" min="60" max="1100" step="5" value="830"></label>
+        <label class="chk"><input type="checkbox" id="vfl"> Volets sortis</label></div>
+      <svg id="vsvg" viewBox="0 0 520 250" role="img" aria-label="Les quatre forces sur un avion"></svg>
+      <div class="vnums" id="vout"></div>
+      <p class="vst" id="vst"></p>
+    </div>
+    <p class="src">Atmosphère standard ISA. Masse, surface d’aile et vitesses : exemples. Cz max typique : 1,5 voilure lisse, 2,4 volets sortis (ordres de grandeur). Les flèches de poussée et de traînée sont agrandies pour rester visibles.</p>
+  </div>
+
+  <div class="blk"><h3>2 · L’aile et l’incidence</h3>
+    <p class="vt">L’aile dévie l’air vers le bas ; l’air la pousse vers le haut. Ce qui compte, c’est l’angle entre l’aile et l’écoulement : l’incidence. La portance monte avec elle, puis l’écoulement se détache au-dessus de l’aile : c’est le décrochage. Il dépend de l’incidence, pas de la vitesse. Les volets, eux, courbent le profil : sortis, ils augmentent la portance à basse vitesse, au prix de plus de traînée. Compare les trois configurations.</p>
+    <div class="vz two">
+      <div><div class="chips" id="vflp"></div><svg id="vaf" viewBox="0 0 520 250" role="img" aria-label="Profil d’aile et lignes de courant"></svg>
+      <label class="vsl">Incidence <b id="vav"></b><input type="range" id="va" min="-4" max="22" step=".5" value="4"></label></div>
+      <div><svg id="vcl" viewBox="0 0 260 190" role="img" aria-label="Courbe de portance en fonction de l’incidence"></svg><p class="vst" id="vas"></p></div>
+    </div>
+    <p class="src">Profil de type NACA 2412 dessiné d’après sa formule ; courbe Cz(incidence) schématique d’un profil classique (décrochage vers 16°). Volets : braquage et gain de portance schématiques (ordres de grandeur d’un avion de ligne). Les lignes de courant sont une illustration, pas un calcul d’écoulement.</p>
+  </div>
+
+  <div class="blk"><h3>3 · Les trois axes</h3>
+    <div class="vax">
+      <figure><svg viewBox="0 0 220 130"><g class="ax1"><path class="o" d="M30 66Q30 52 50 50L170 50Q200 52 208 66Q200 78 170 80L50 80Q30 80 30 66Z"/><path class="o" d="M52 52 32 14 48 14 78 52Z"/><path class="o" d="M110 68 146 104 154 104 128 68Z"/><path class="hl" d="M30 72 8 80 14 84 36 78"/></g><path class="gd" d="M14 112H206" /><circle class="gd" cx="110" cy="65" r="2.5"/></svg><figcaption><b>Tangage</b><span>Le nez monte ou descend. Gouverne de profondeur, à l’arrière.</span></figcaption></figure>
+      <figure><svg viewBox="0 0 220 130"><g class="ax2"><path class="o" d="M110 56a9 9 0 1 0 .1 0Z"/><path class="o" d="M101 66 20 58 20 63 101 72M119 66 200 58 200 63 119 72"/><path class="hl" d="M20 58 52 61M200 58 168 61"/></g><path class="gd" d="M14 112H206"/><circle class="gd" cx="110" cy="65" r="2.5"/></svg><figcaption><b>Roulis</b><span>L’avion s’incline. Ailerons, au bout des ailes.</span></figcaption></figure>
+      <figure><svg viewBox="0 0 220 130"><g class="ax3"><path class="o" d="M110 10Q120 22 120 44L120 104Q110 118 100 104L100 44Q100 22 110 10Z"/><path class="o" d="M100 50 34 82 34 90 100 74M120 50 186 82 186 90 120 74"/><path class="o" d="M102 98 80 110M118 98 140 110"/><path class="hl" d="M110 106V122"/></g><path class="gd" d="M14 112H206"/><circle class="gd" cx="110" cy="62" r="2.5"/></svg><figcaption><b>Lacet</b><span>Le nez tourne à gauche ou à droite. Gouverne de direction, sur la dérive.</span></figcaption></figure>
+    </div>
+    <p class="src">Schémas génériques d’un avion de ligne, gouvernes en orange. Sur un avion à aile delta comme le {rafale|Rafale}, des gouvernes combinées (élevons) font à la fois la profondeur et le roulis.</p>
+  </div>
+
+  <div class="blk"><h3>4 · Le mur du son</h3>
+    <p class="vt">Un avion émet des ondes de pression qui partent à la vitesse du son. Quand il va plus vite qu’elles, il les dépasse : elles s’empilent en un cône, et l’angle du cône vaut sin μ = 1 ÷ Mach. Ce cône qui balaie le sol est le « bang ».</p>
+    <div class="vz">
+      <svg id="vms" viewBox="0 0 520 220" role="img" aria-label="Ondes de pression et cône de Mach"></svg>
+      <label class="vsl">Vitesse <b id="vmv"></b><input type="range" id="vm" min=".2" max="3" step=".05" value="1.6"></label>
+      <p class="vst" id="vmt"></p>
+    </div>
+    <p class="src">Mach 1 = 1 225 km/h au niveau de la mer et environ 1 062 km/h à 11 km (la vitesse du son ne dépend que de la température). Voir {atmosphere|Atmosphère et Mach}.</p>
+  </div>
+
+  <div class="blk"><h3>Voir aussi</h3><p id="vsee"></p></div>
+</section>

@@ -1,0 +1,28 @@
+<section id="aero">
+  <h2>Aérodynamique</h2>
+  <p class="sub">Pourquoi aller plus vite coûte si cher, jusqu’où un avion plane sans moteur, et ce que font les ailettes au bout des ailes.</p>
+  <div class="blk"><h3>Vitesse et consommation</h3>
+    <p class="vt">Un avion de ligne moyen-courrier en croisière. La traînée a deux parts : l’une grandit avec la vitesse (le frottement de l’air), l’autre diminue (le prix de la portance). Déplace le curseur de vitesse.</p>
+    <div class="vz"><div class="vctl">
+      <label>Vitesse <b id="aevo"></b><input type="range" id="aev" min="0.45" max="0.86" step="0.005" value="0.78"></label>
+      <label>Altitude <b id="aeho"></b><input type="range" id="aeh" min="3000" max="12500" step="250" value="11000"></label>
+      <label>Masse <b id="aemo"></b><input type="range" id="aem" min="50" max="78" step="1" value="68"></label>
+      <label>Distance du vol <b id="aedo"></b><input type="range" id="aed" min="300" max="5000" step="100" value="1500"></label>
+    </div><svg id="aesvg" viewBox="0 0 720 330" role="img" aria-label="Traînée et consommation en fonction de la vitesse"></svg></div>
+    <div class="aek" id="aek"></div><p class="vst" id="aest"></p>
+    <p class="src">Modèle simplifié calé sur un appareil de la classe de l’A320 (surface 122,6 m², polaire et consommation spécifique typiques) *. L’allure des courbes est juste, les valeurs sont des ordres de grandeur *. Vent non pris en compte.</p>
+  </div>
+  <div class="blk"><h3>Planer : la finesse</h3>
+    <p class="vt">La finesse est la distance parcourue pour chaque mètre perdu, moteurs coupés, à la meilleure vitesse et sans vent.</p>
+    <div class="vz"><div class="vctl"><label>Altitude de la panne <b id="aefo"></b><input type="range" id="aef" min="1000" max="12000" step="500" value="10000"></label></div>
+      <svg id="aegl" viewBox="0 0 720 370" role="img" aria-label="Distance de vol plané selon la finesse"></svg></div>
+    <p class="src">Finesses : ordres de grandeur *. L’altitude est très exagérée par rapport à la distance.</p>
+  </div>
+  <div class="blk"><h3>Tourbillons et ailettes</h3>
+    <p class="vt">Au bout de l’aile, l’air à haute pression (dessous) contourne vers la basse pression (dessus) et forme un tourbillon qui coûte de l’énergie. Une ailette le réduit.</p>
+    <div class="vz"><svg id="aew" viewBox="0 0 720 270" role="img" aria-label="Tourbillon de bout d’aile avec ou sans ailette"></svg></div>
+    <p class="vst" id="aews"></p>
+  </div>
+  <div class="blk"><h3>Voir aussi</h3><p id="aesee"></p></div>
+</section>
+

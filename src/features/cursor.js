@@ -1,0 +1,6 @@
+/* ===== Curseur personnalisé, effet magnétique, inclinaison des cartes ===== */
+let mx=0,my=0,rx=0,ry=0;const cu=document.querySelector(".cur"),rg=document.querySelector(".ring");
+if(matchMedia("(pointer:fine)").matches){document.body.classList.add("fc");let run=0;const tick=()=>{rx+=(mx-rx)*.4;ry+=(my-ry)*.4;rg.style.transform=`translate(${rx}px,${ry}px)`;if(Math.abs(mx-rx)>.2||Math.abs(my-ry)>.2)requestAnimationFrame(tick);else{rg.style.transform=`translate(${mx}px,${my}px)`;run=0}};addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;cu.style.transform=`translate(${mx}px,${my}px)`;if(!run){run=1;requestAnimationFrame(tick)}},{passive:true})}
+document.querySelectorAll(".bigsearch,#open,.hb,.logo,.nl a,.back").forEach(el=>{el.classList.add("mg");el.onmousemove=e=>{const r=el.getBoundingClientRect();el.style.translate=((e.clientX-r.left-r.width/2)*.3)+"px "+((e.clientY-r.top-r.height/2)*.3)+"px"};el.onmouseleave=()=>el.style.translate=""});
+document.addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;rg.classList.toggle("h",!!e.target.closest("a,button,.sp,.hi,summary,.card,select"));});
+document.addEventListener("mouseout",e=>{const c=e.target.closest&&e.target.closest(".card");if(c&&!c.contains(e.relatedTarget))c.style.transform=""});

@@ -1,0 +1,29 @@
+<section id="mission">
+  <h2>Simulateur de mission</h2>
+  <p class="sub">Compose une mission avec plusieurs vols (Rafale, Rafale M du porte-avions, Mirage 2000D), leurs bases, leur armement avion par avion et des ravitailleurs (A330 MRTT, Rafale « nounou »), puis regarde-la se dérouler dans le temps : positions, vitesses, altitudes, carburant, ravitaillements, largages, du premier décollage (H+0) au dernier atterrissage.</p>
+  <div id="msapp">
+    <div id="mstop">
+      <div class="mstr1"><select id="mscen" aria-label="Scénario"></select>
+        <button id="msrew" title="Revenir à H+0">⏮</button><button id="msplay" class="on" title="Lecture / pause (barre d’espace)">▶ Lecture</button>
+        <span class="mssp" id="msspd" title="Vitesse : minutes de mission par seconde"></span>
+        <b id="mst">H+0:00</b><span id="mstend"></span><span class="mskeys">← → : 1 min · Maj : 10 min · Alt : 1 h</span></div>
+      <div class="mstr2"><button id="msauto" title="Place les zones de ravitaillement et crée les ravitailleurs nécessaires">Ravitaillement auto</button>
+        <button id="mstot" title="Décale les décollages pour que tous les vols arrivent ensemble sur l’objectif">Synchroniser l’arrivée</button>
+        <button id="mssync" title="Cale l’heure de décollage de chaque ravitailleur sur l’arrivée des avions">Caler les ravitailleurs</button>
+        <span class="msgap"></span>
+        <button id="msmapfs" title="Carte seule en plein écran">⛶ Carte seule</button><button id="msfs" title="Tout le simulateur en plein écran">⛶ Plein écran</button></div>
+    </div>
+    <div id="msmain">
+      <aside id="msleft"><div class="chips mstabs" id="mslt"><button class="on" data-t="v">Vols</button><button data-t="z">Zones</button><button data-t="c">Carte</button></div><div id="mslp"></div></aside>
+      <div id="msc"><svg id="msbg" aria-hidden="true"></svg><svg id="msmap" viewBox="0 0 1000 520" role="img" aria-label="Carte de la mission : trajets, ravitaillements, positions des avions"></svg>
+        <div class="msmb"><button id="msz1" title="Zoom avant">+</button><button id="msz2" title="Zoom arrière">−</button><button id="msz0" title="Tout voir">⌖</button></div>
+        <div class="msleg" id="msleg"></div><div id="msmsg"></div>
+        <div id="msmh"></div>
+        <div id="msmo"><button id="msmrew" title="Début">⏮</button><button id="msmplay" class="on">▶</button><span class="mssp" id="msmspd"></span><input type="range" id="msmsl" min="0" max="100" step="15" value="0" aria-label="Temps de la mission"><b id="msmt">H+0:00</b><button id="msmx">✕ Quitter</button></div></div>
+      <aside id="msr"><div class="chips mstabs" id="msrt"><button class="on" data-t="a">Avions</button><button data-t="j">Journal</button><button data-t="c">Coût</button></div><div id="msrp"></div></aside>
+    </div>
+    <div id="msbot"><div id="mstl"></div></div>
+  </div>
+  <p class="src" id="mssrc"></p>
+  <div class="blk"><h3>Voir aussi</h3><p id="mssee"></p></div>
+</section>
