@@ -675,6 +675,19 @@ body{font-variant-numeric:tabular-nums}
 .cad{display:flex;justify-content:center;gap:16px}.cad svg{width:120px}
 #vsvg.dec>:not(.air):not(defs){animation:vdec 1.6s ease-in infinite}@keyframes vdec{to{translate:0 22px}}
 
+#elbox .vsl{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}#elsvg{touch-action:none;cursor:ns-resize;max-height:82vh;width:100%}
+.wf{display:grid;grid-template-columns:repeat(36,minmax(0,1fr));gap:3px}.wf span{animation:none;text-align:center}.wf svg{max-width:100%}.wf .vide{border:1px dashed #8fa1c0;border-radius:4px}
+.pct{display:flex;justify-content:space-between;margin-bottom:10px;font-size:2rem}.pct b:last-child{text-align:right}.pct span{display:block;font-size:.85rem;font-weight:400}
+.cols u{writing-mode:horizontal-tb;font-size:13px;font-weight:700;margin-top:6px}
+.tx .dur{top:98px;bottom:auto;height:6px}
+#ctdet.noan *{animation:none!important;transition:none!important}
+.ocp{display:block;margin:0 auto;width:100%;max-width:520px}.env{text-align:center;margin:10px 0}.env i{display:block;height:9px;margin:3px auto 0;background:#4aa3ff;clip-path:polygon(0 100%,48% 0,52% 0,100% 100%)}
+.opg{display:grid;grid-template-columns:220px minmax(0,1fr);gap:8px 14px;align-content:start}.opg>*{grid-column:2}.opg>#opch{grid-column:1;grid-row:1/span 4}
+#opch,.ryg #rych{display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px;max-height:60vh;overflow-y:auto}#opch button{text-align:left;flex:none}#opch button[hidden]{display:none}#opch h4,#rych h4{margin:8px 0 2px;color:#ffb347}#opch input{width:100%}
+@media(max-width:760px){.opg{grid-template-columns:1fr}.opg>*,.opg>#opch{grid-column:1;grid-row:auto}.wf{grid-template-columns:repeat(18,minmax(0,1fr))}}
+
+.ocv{max-width:600px}.ocl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px 18px}.ocl div{display:flex;align-items:center;gap:8px}.ocl i{font-style:normal;font-weight:700;color:#0b1830;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex:none}.ocl b{margin-left:auto}
+
 /* thème papier (généré par tools/paper.py) */
 html.paper svg [fill="#02040a" i]{fill:#f2ecdd}
 html.paper svg [fill="#050b1c" i]{fill:#f0e9d8}
@@ -763,6 +776,7 @@ html.paper svg [fill="#e879f9" i]{fill:#68428a}
 html.paper svg [fill="#e8eef8" i]{fill:#282520}
 html.paper svg [fill="#eab" i]{fill:#9c3028}
 html.paper svg [fill="#f2d06b" i]{fill:#9e5216}
+html.paper svg [fill="#f472b6" i]{fill:#68428a}
 html.paper svg [fill="#fb923c" i]{fill:#9e5216}
 html.paper svg [fill="#ff3b3b" i]{fill:#9c3028}
 html.paper svg [fill="#ff4d4d" i]{fill:#9c3028}
@@ -903,6 +917,7 @@ html.paper svg [stroke="#e879f9" i]{stroke:#68428a}
 html.paper svg [stroke="#e8eef8" i]{stroke:#282520}
 html.paper svg [stroke="#eab" i]{stroke:#9c3028}
 html.paper svg [stroke="#f2d06b" i]{stroke:#9e5216}
+html.paper svg [stroke="#f472b6" i]{stroke:#68428a}
 html.paper svg [stroke="#fb923c" i]{stroke:#9e5216}
 html.paper svg [stroke="#ff3b3b" i]{stroke:#9c3028}
 html.paper svg [stroke="#ff4d4d" i]{stroke:#9c3028}
@@ -1358,6 +1373,11 @@ html.paper .tnm button{border:1.5px solid #9e5216;background:none;color:inherit}
 html.paper .tnm .s2{border-color:#beb095}
 html.paper .tx .dur{background:#23548c}
 html.paper .air{fill:none;stroke:#23548c}
+html.paper .wf .vide{border:1px dashed #685e4e}
+html.paper .env i{background:#23548c}
+html.paper #opch h4,html.paper #rych h4{color:#9e5216}
+html.paper .ocl i{color:#ede4d2}
+html.paper [style*="color:#4aa3ff" i]{color:#23548c!important}
 html.paper [style*="color:#ff7a7a" i]{color:#9c3028!important}
 html.paper [style*="color:#ffb347" i]{color:#9e5216!important}
 html.paper [style*="background: rgb(2, 4, 10)"]{background:#f2ecdd!important;border-color:#f2ecdd!important;color:#f4eee0!important}
@@ -1532,6 +1552,8 @@ html.paper [style*="background: rgb(232, 238, 248)"]{background:#282520!importan
 html.paper [style*="--c:#e8eef8" i]{--c:#282520!important}
 html.paper [style*="background: rgb(242, 208, 107)"]{background:#9e5216!important;border-color:#9e5216!important;color:#f4eee0!important}
 html.paper [style*="--c:#f2d06b" i]{--c:#9e5216!important}
+html.paper [style*="background: rgb(244, 114, 182)"]{background:#68428a!important;border-color:#68428a!important;color:#f4eee0!important}
+html.paper [style*="--c:#f472b6" i]{--c:#68428a!important}
 html.paper [style*="background: rgb(251, 146, 60)"]{background:#9e5216!important;border-color:#9e5216!important;color:#f4eee0!important}
 html.paper [style*="--c:#fb923c" i]{--c:#9e5216!important}
 html.paper [style*="background: rgb(255, 59, 59)"]{background:#9c3028!important;border-color:#9c3028!important;color:#f4eee0!important}
@@ -1601,6 +1623,8 @@ html.paper #plane{filter:brightness(.38) sepia(.35)}
 /* blueprints : traits à l’encre bleue */
 html.paper{--plan:#24375a}
 html.paper [fill="#cfe0f5"]{fill:var(--plan)}
+
+html.paper .bar i,html.paper .bar2 i{background:#2b5b93!important}html.paper .bar i.hi{background:#c9781c!important}
 
 </style>
 </head>
@@ -1910,7 +1934,7 @@ html.paper [fill="#cfe0f5"]{fill:var(--plan)}
 
 <section id="ordres">
   <h2>Ordres de grandeur</h2>
-  <p class="sub">Des vitesses, des altitudes, des masses et des envergures posées sur une même échelle, pour sentir les écarts. Les barres sont en échelle logarithmique : chaque fois qu’une barre double de longueur, la valeur est multipliée par un grand facteur.</p>
+  <p class="sub">Des vitesses, des altitudes, des masses et des envergures posées sur une même échelle, pour sentir les écarts. Le compteur de vitesse et la colonne d’altitude sont en échelle logarithmique ; les envergures sont proportionnelles.</p>
   <div class="blk"><h3>Les avions à l’échelle</h3><p class="vt">Choisis jusqu’à six avions : ils sont dessinés à la même échelle, en vue de dessus. Longueur et envergure sont les vraies mesures ; les formes sont simplifiées.</p><div id="oplan"></div><p class="src">Dimensions issues de fiches constructeurs, non recoupées une à une. Silhouettes schématiques (une silhouette n’est pas un plan).</p></div>
   <div class="blk"><h3>La course : qui arrive en premier ?</h3><p class="vt">Même trajet, six concurrents aux vitesses réelles : un homme qui court, un train, un avion de ligne, le Concorde et deux records. La vitesse devient une image : regarde qui arrive, et quand.</p><div id="ovr"></div></div>
   <div class="blk"><h3>Équivalences</h3><div class="nums" id="onums"></div></div>
@@ -2185,13 +2209,18 @@ function HT(id,a){const t=$(id),ys=a.map(x=>+(x[0].match(/\d{4}/)||[0])[0]),y0=M
  const X=y=>2+(y-y0)/(y1-y0)*96;let h="",m=0,q=0;
  for(let d=y0;d<=y1;d+=10)h+=`<i class="dc" style="left:${X(d)}%"><u>${d}</u></i>`;
  a.forEach((x,i)=>{const n=seen[ys[i]]=(seen[ys[i]]||0)+1,s2=x[2],H=s2?14+(q++%2)*11:30+(m++%3)*22;h+=`<div class="ev${s2?" s2":""}" tabindex="0" data-i="${i}" style="left:${X(ys[i])+(n-1)*1.1}%;top:${100-H}px;height:${H}px"><s>${ys[i]}</s></div>`});
- t.innerHTML=`<div class="tx"><div class="ax"></div><div class="dur" style="left:${X(Math.min(...ys))}%;width:${X(Math.max(...ys))-X(Math.min(...ys))}%"></div>${h}</div><div class="tnm">${a.map((x,i)=>`<button data-i="${i}" class="${x[2]?"s2":""}"><b>${ys[i]}</b> ${x[1].replace(/[{}]|\w+\|/g,"").split(/[,.:;(]/)[0].slice(0,34)}</button>`).join("")}</div><div class="tinfo"></div><p class="src tlg">Gros points : les étapes. Petits points : les repères chiffrés.</p>`;
+ t.innerHTML=`<div class="tx"><div class="ax"></div><div class="dur" style="left:${X(Math.min(...ys))}%;width:${X(Math.max(...ys))-X(Math.min(...ys))}%"></div>${h}</div><div class="tinfo"></div><p class="src tlg">Gros points : les étapes. Petits points : les repères chiffrés.</p>`;
  const set=i=>{t.querySelectorAll(".ev").forEach(e=>e.classList.toggle("on",+e.dataset.i==i));t.querySelector(".tinfo").innerHTML="<b>"+a[i][0]+"</b><p>"+lk(a[i][1])+"</p>"};
- t.querySelectorAll(".ev").forEach(e=>{e.onmouseenter=e.onclick=e.onfocus=()=>set(+e.dataset.i)});t.querySelectorAll(".tnm button").forEach(e=>e.onclick=()=>set(+e.dataset.i));set(0)}
+ t.querySelectorAll(".ev").forEach(e=>{e.onmouseenter=e.onclick=e.onfocus=()=>set(+e.dataset.i)});set(0)}
 
 /* silhouette d'avion : PIC(id, longueur en px, couleur) ; nez en haut */
 function PIC(id,h,c){const a=SILX.AC.find(q=>q[0]==id)||SILX.AC.find(q=>q[0]=="a380"),w=h*a[3]/a[2];return'<svg width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" viewBox="'+(-a[3]/2)+" 0 "+a[3]+" "+a[2]+'"><path d="'+SILX.shape(a[2],a[3],a[4]).d+'" fill="'+c+'"/></svg>'}
-function WAFFLE(el){el.innerHTML='<div class="wf">'+Array.from({length:251},(_,i)=>'<span style="animation-delay:'+i*6+'ms">'+PIC("a380",20,i<123?"#ffb347":"#4aa3ff")+"</span>").join("")+'</div><p class="vst">Une silhouette = un avion. Orange : Emirates (123). Bleu : 13 autres compagnies (128).</p>'}
+function WAFFLE(el){el.innerHTML='<div class="pct"><b style="color:#ffb347">49 %<span>Emirates · 123 avions</span></b><b style="color:#4aa3ff">51 %<span>13 autres compagnies · 128 avions</span></b></div><div class="wf">'+Array.from({length:252},(_,i)=>i<251?"<span>"+PIC("a380",20,i<123?"#ffb347":"#4aa3ff")+"</span>":'<span class="vide" title="case vide : 251 ne forme pas un rectangle"></span>').join("")+'</div><p class="vst">Une silhouette = un A380 livré (251). La case en pointillé est vide.</p>'}
+/* sélecteur rangé : Civil / Militaire et recherche */
+function GRP(ch){const bs=[...ch.querySelectorAll("button")],q=document.createElement("input"),mil=b=>/Rafale|Mirage|Gripen|Typhoon|F-\d|A400|MRTT|C-5|C-17|C-130|MQ-9|SR-71|U-2|X-15|B-2|B-52|Su-|MiG|KC-|Spitfire/.test(b.textContent);
+ q.type="search";q.placeholder="Chercher un avion…";ch.textContent="";ch.append(q);
+ [["Civil",bs.filter(b=>!mil(b))],["Militaire",bs.filter(mil)]].forEach(([n,l])=>{const h=document.createElement("h4");h.textContent=n;ch.append(h,...l)});
+ q.oninput=()=>bs.forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q.value.toLowerCase()))}
 function COLS(el){el.innerHTML='<div class="cols">'+[1,12,10,18,26,30,25,30,27,28,15,12,8,4,5].map((n,i)=>'<div'+(i==12?' class="stop" title="2019 : arrêt annoncé"':"")+'><b>'+n+"</b>"+Array.from({length:n},()=>PIC("a380",9,n==30?"#ffb347":"#4aa3ff")).join("")+"<u>"+(2007+i)+"</u></div>").join("")+'</div><p class="vst">Une silhouette = un A380 livré. Trait rouge : arrêt de la production annoncé en 2019.</p>'}
 function JERRY(el,d,rows){const l=rows.map(r=>r[1]*d/100),u=[20,50,100,200,500].find(s=>Math.max(...l)/s<=8)||1000,n=Math.ceil(Math.max(...l)/u);
  el.innerHTML='<p class="vst">Carburant par personne, en bidons de '+u+' L</p>'+rows.map((r,i)=>{const out=r[1]<.01;return'<div class="jr"><b>'+r[0]+"</b><span>"+(out?r[2]:Array.from({length:n},(_,k)=>'<i style="--f:'+Math.max(0,Math.min(1,l[i]/u-k))*100+"%;--c:"+(r[3]?"#ffb347":"#4aa3ff")+'"></i>').join(""))+"</span><em>"+(out?"":Math.round(l[i])+" L")+"</em></div>"}).join("")}
@@ -2935,7 +2964,7 @@ const PHOTOS={
  b747:[["compagnies/b747-lufthansa.jpg","Boeing 747-8 de Lufthansa",1.5,"top",1200],["incendie/b747-supertanker-retardant.webp","Boeing 747 Supertanker : un 747 transformé en bombardier d’eau",1.5,"mid",1200]],
  b777:[["compagnies/b777-emirates.jpg","Boeing 777 d’Emirates",1.462,"top",1800],["b777/b777-air-france-atterrissage.jpg","Boeing 777 d’Air France à l’atterrissage",1.502,"top",1000],["b777/b777-qatar-airways-gros-plan.jpg","Boeing 777 de Qatar Airways, gros plan",1.636,"mid",2048]],
  incendie:[["canadair/cl-415-larguage.jpg","Canadair CL-415 en largage",1.499,"top",2555],["incendie/dc-10-largage.jpg","DC-10 en largage",1.877,"top",2048]],
- catastrophes:[["concorde/concorde-decollage.jpg","Le Concorde au décollage",1.733,"top",5048]],
+ catastrophes:[["concorde/concorde-accident.jpg","Concorde d’Air France en feu au décollage, 25 juillet 2000",1.597,"top",1800],["concorde/concorde-decollage.jpg","Le Concorde au décollage",1.733,"top",5048]],
  dash8:[["dash8/dash-8-largage-incendie.jpg","Dash 8 Q400 MR en largage sur un feu",1.5,"top",2048],["dash8/dash-8-virage.jpg","Dash 8 Q400 MR en virage",1.496,"top",4000],["dash8/dash-8-pelicandrome.webp","Dash 8 au pélicandrome",1.333,"mid",2048]]
 };
 
@@ -3206,20 +3235,22 @@ function atm(h){let est=0;if(h>TOP){est=1;const T=186.87,p=0.3734*Math.exp(-(h-T
 const MS=[[2,"Cessna 172"],[4.8,"Mont Blanc"],[8.85,"Everest"],[11.9,"Avion de ligne"],[18,"Concorde"],[21,"U-2"],[26,"SR-71"],[39,"Saut de Baumgartner"],[100,"Limite de Kármán"],[108,"X-15 (record, 1963)"]],LAY=[[11,"Troposphère → stratosphère (≈ 11 km)"],[50,"Stratosphère → mésosphère (≈ 50 km)"],[85,"Mésosphère → thermosphère (≈ 85 km)"]];
 box.innerHTML='<div class="vz"><label class="vsl">Altitude <b id="elv"></b><input type="range" id="el" min="0" max="110" step=".5" value="11"></label><svg id="elsvg" viewBox="0 0 760 470" role="img" aria-label="Ascenseur d’altitude : température, pression et densité"></svg><p class="vst" id="elst"></p></div>';
 const Y=h=>450-420*Math.sqrt(h/110);
+const sv=$("elsvg"),drag=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(sv.getScreenCTM().inverse());if(e.type=="pointerdown"){if(p.x>500)return;sv.setPointerCapture(e.pointerId)}else if(!sv.hasPointerCapture(e.pointerId))return;const u=Math.max(0,Math.min(1,(450-p.y)/420));$("el").value=Math.round(220*u*u)/2;$("el").dispatchEvent(new Event("input",{bubbles:true}))};
+sv.addEventListener("pointerdown",drag);sv.addEventListener("pointermove",drag);
 const upd=()=>{const h=+$("el").value,a=atm(h),P0=101325;$("elv").textContent=fr(h,1)+" km";
  let s='<defs><linearGradient id="elg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7fb6ee"/><stop offset=".25" stop-color="#4a86c8"/><stop offset=".5" stop-color="#1d3f73"/><stop offset=".75" stop-color="#0a1a38"/><stop offset="1" stop-color="#02040a"/></linearGradient></defs><rect x="30" y="14" width="460" height="448" rx="10" fill="url(#elg)"/>';
  for(let i=0;i<45;i++)s+='<circle cx="'+(40+i*97%440)+'" cy="'+(20+i*43%120)+'" r="'+(i%3?.7:1.2)+'" fill="#fff" opacity=".7"/>';
  [[300,385],[420,350],[180,420]].forEach(([x,y])=>s+='<g fill="#fff" opacity=".28"><circle cx="'+x+'" cy="'+y+'" r="13"/><circle cx="'+(x+17)+'" cy="'+(y-7)+'" r="18"/><circle cx="'+(x+35)+'" cy="'+y+'" r="12"/></g>');
  s+='<path d="M30 452Q260 432 490 452V462H30Z" fill="#2c6b45"/>';
  LAY.forEach(l=>s+='<path d="M30 '+Y(l[0])+'H490" stroke="#ffb347" stroke-opacity=".6" stroke-dasharray="4 5"/><text x="482" y="'+(Y(l[0])-4)+'" text-anchor="end" fill="#ffd08a" font-size="10">'+l[1]+'</text>');
+ s+='<path d="M14 30V450" stroke="#3b5784" stroke-width="6" stroke-linecap="round"/><path d="M14 '+Y(h)+'H490" stroke="#ffb347" stroke-width="2"/><circle cx="14" cy="'+Y(h)+'" r="11" fill="#ffb347" stroke="#fff" stroke-width="2"/><text x="16" y="12" text-anchor="middle" font-size="11" font-weight="700" fill="#ffb347">'+fr(h,h%1?1:0)+' km</text>';
  const IC={"Cessna 172":["c172",18],"Avion de ligne":["a320",24],"Concorde":["concorde",30],"SR-71":["sr71",28],"X-15 (record, 1963)":["x15",22]};
  MS.forEach(m=>{const y=Y(m[0]),c=IC[m[1]],col=m[0]<6?"#08152b":"#fff";s+='<text x="44" y="'+(y+4)+'" fill="'+col+'" font-size="11" font-weight="700">'+m[1]+" · "+fr(m[0],m[0]%1?1:0)+' km</text>';
   if(c){const q=SILX.AC.find(v=>v[0]==c[0]),z=c[1]/q[2];s+='<g transform="translate(250 '+y+') rotate(90) scale('+z+') translate(0 '+(-q[2]/2)+')"><path d="'+SILX.shape(q[2],q[3],q[4]).d+'" fill="'+col+'"/></g>'}
-  else if(m[1]=="U-2")s+='<path transform="translate(300 '+y+')" d="M12 0L4-2 2-21-2-21-1-2-9-1-12-5-13 0-12 5-9 1-1 2-2 21 2 21 4 2Z" fill="#fff"/>';
+  else if(m[1]=="U-2")s+='<path transform="translate(300 '+y+') scale(.65)" d="M12 0L4-2 2-21-2-21-1-2-9-1-12-5-13 0-12 5-9 1-1 2-2 21 2 21 4 2Z" fill="#fff"/>';
   else if(m[1].startsWith("Saut"))s+='<g transform="translate(250 '+y+')" stroke="#ffb347" fill="#ffb347"><path d="M-9-2Q0-13 9-2Z"/><path d="M-8-2 0 7 8-2" fill="none"/><circle cy="8" r="2.5"/></g>';
   else if(m[0]<10)s+='<path transform="translate(250 '+y+')" d="M-14 6-3-8 2-2 6-6 15 6Z" fill="'+(m[0]<6?"#24415f":"#dce8f8")+'"/>';
   else s+='<circle cx="250" cy="'+y+'" r="3" fill="#fff"/>'});
- s+='<path d="M30 '+Y(h)+'H490" stroke="#ffb347" stroke-width="2"/><path d="M30 '+Y(h)+'l-14 -8v16Z" fill="#ffb347"/>';
  const arc="M-29.7 29.7A42 42 0 1 1 29.7 29.7",dial=(y,v,f,t,c)=>'<g transform="translate(625 '+y+')"><path d="'+arc+'" fill="none" stroke="#3b5784" stroke-opacity=".4" stroke-width="9" stroke-linecap="round"/><path d="'+arc+'" pathLength="100" fill="none" stroke="'+c+'" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+Math.max(1,Math.min(100,f*100))+' 100"/><text y="6" text-anchor="middle" font-size="15" font-weight="700" fill="#e8eef8">'+v+'</text><text y="52" text-anchor="middle" font-size="12" fill="#8fa1c0">'+t+"</text></g>";
  const pr=a.p>=100?fr(a.p/100,a.p>=1000?0:1)+" hPa":fr(a.p,a.p<1?3:1)+" Pa",rr=a.rho/1.225;
  s+=dial(68,fr(a.T-273.15,0)+" °C"+(a.est?" *":""),(a.T-180)/120,"température","#4aa3ff")+dial(188,pr,a.p/P0,"pression ("+fr(a.p/P0*100,a.p/P0<.01?3:1)+" % du sol)","#ffb347")+dial(308,fr(rr*100,rr<.01?3:1)+" %",rr,"densité / sol ("+fr(a.rho,a.rho<.01?4:3)+" kg/m³)","#5fd0a0");
@@ -3367,7 +3398,7 @@ const fr=(n,d=0)=>n.toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFract
 const rho=h=>h<=11000?1.225*Math.pow(1-2.25577e-5*h,4.2559):.3639*Math.exp(-(h-11000)/6341.6);
 const Tk=h=>h<=11000?288.15-.0065*h:216.65,snd=h=>Math.sqrt(1.4*287.05*Tk(h));
 const PLN="M30 0 14-4-2-22-10-22-4-3-24-1-28-8-33-8-28 0-33 8-28 8-24 1-4 3-10 22-2 22 14 4Z";
-const plane=(x,y,s,r,c)=>`<path d="${PLN}" transform="translate(${x} ${y}) rotate(${r||0}) scale(${s})" class="${c||"avs"}"/>`;
+const plane=(x,y,s,r,c)=>{const a=SILX.AC.find(q=>q[0]=="rafale"),z=26*s/a[2];return`<g transform="translate(${x} ${y}) rotate(${(r||0)+90}) scale(${z}) translate(0 ${-a[2]/2})"><path d="${SILX.shape(a[2],a[3],a[4]).d}" fill="#13264d" stroke="#cfe0f5" stroke-width="${1.3/z}" class="${c||""}"/></g>`};
 const mk=(box,ctl,body,h)=>{box.innerHTML=`<div class="vz">${ctl||""}<svg viewBox="0 0 520 ${h||230}">${body}</svg><p class="vst"></p></div>`;return{svg:box.querySelector("svg"),msg:box.querySelector(".vst"),q:s=>box.querySelector(s),qa:s=>[...box.querySelectorAll(s)]}};
 const sl=(id,t,mn,mx,st,v)=>`<label>${t} <b data-o="${id}"></b><input type="range" data-i="${id}" min="${mn}" max="${mx}" step="${st}" value="${v}"></label>`;
 const chips=a=>`<div class="chips">${a.map((x,i)=>`<button data-c="${i}"${i?"":' class="on"'}>${x}</button>`).join("")}</div>`;
@@ -3462,7 +3493,7 @@ SVD[7]=box=>{const m=mk(box,`${chips(["Radar adverse","Laser","Missile infraroug
    if(on)s+=[0,1,2].map(i=>`<circle cx="${cx-60}" cy="${cy}" r="8" fill="none" stroke="#ffb347" stroke-width="2"><animate attributeName="r" from="8" to="90" dur="1.8s" begin="${i*.6}s" repeatCount="indefinite"/><animate attributeName="opacity" from=".9" to="0" dur="1.8s" begin="${i*.6}s" repeatCount="indefinite"/></circle>`).join("")}
   if(k==1){s+=`<g><circle cx="${cx}" cy="22" r="8" fill="#ff7a7a"/><text x="${cx+16}" y="26" class="tre">laser</text><path d="M${cx} 30V${cy-30}" stroke="#ff7a7a" stroke-width="2"><animate attributeName="opacity" values="1;.2;1" dur=".5s" repeatCount="indefinite"/></path></g>`}
   if(k==2){s+=`<g id="irg"></g>`;t0=null}
-  s+=`<text x="24" y="218" class="tbl">${on?"détection à 360° : radar, laser, infrarouge":"sans alerte, l’avion ne voit pas la menace"}</text>`;
+  s+=`<text x="24" y="218" class="tbl">${on?"détection à 360° : radar, laser, infrarouge":"Sans alerte, l’avion ne voit pas la menace"}</text>`;
   m.svg.innerHTML=s;m.msg.className="vst"+(on?"":" bad");
   m.msg.textContent=!on?"Sans suite de guerre électronique, la menace n’est détectée qu’à vue ou par un autre appareil.":k==0?"Un récepteur d’alerte radar identifie l’émission ; le brouilleur (antennes à balayage électronique) brouille la poursuite adverse.":k==1?"Un détecteur d’alerte laser prévient le pilote qu’un dispositif l’éclaire (télémètre, désignation) : il peut réagir par une manœuvre.":"Le détecteur de départ missile (DDM-NG, deux capteurs près de la dérive) repère la flamme ; l’avion lâche des leurres infrarouges qui attirent le missile."};
  run(box,(dt,t)=>{if(k!=2)return;if(t0==null)t0=t;const on=m.q('[data-i="sp"]').checked,p=((t-t0)%4)/4,cx=300,cy=115,L=(a,b,u)=>a+(b-a)*u,q=.45;
@@ -3655,7 +3686,7 @@ const E=(t,a,p)=>{const e=document.createElementNS(X,t);for(const k in a)e.setAt
 const PRE=[["A320",70000,122.4,11000,830],["A380",450000,845,11000,900],["Cessna 172",1100,16.2,1500,230],["Rafale (lisse)",12000,45.7,9000,950]];
 let cur=PRE[0];const sv=$("vsvg");
 sv.innerHTML=`<defs>${[["L","#5fd0a0"],["W","#ff7a7a"],["T","#ffb347"],["D","#4aa3ff"]].map(m=>`<marker id="ah${m[0]}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="${m[1]}"/></marker>`).join("")}</defs>
-<path d="M0 205H520" stroke="#22314f"/><g id="vac"><path class="o" d="M150 120Q150 106 176 104L330 104Q372 106 384 120Q372 134 330 136L176 136Q150 136 150 120Z"/><path class="o" d="M176 106 156 66 176 66 214 106Z"/><path class="o" d="M250 124 322 168 336 168 292 122Z"/><path class="o" d="M262 112 330 98 338 98 300 114Z" opacity=".6"/></g>
+<path d="M0 205H520" stroke="#22314f"/><g id="vac"><path class="o" d="M150 120Q150 106 176 104L330 104Q372 106 384 120Q372 134 330 136L176 136Q150 136 150 120Z"/><path class="o" d="M176 106 156 66 176 66 214 106Z"/><path class="o" d="M292 124 220 168 206 168 250 122Z"/><path class="o" d="M300 112 232 98 224 98 262 114Z" opacity=".6"/><path class="o" d="M214 121 172 142 160 142 182 122Z"/></g>
 ${[["L","#5fd0a0"],["W","#ff7a7a"],["T","#ffb347"],["D","#4aa3ff"]].map(m=>`<line id="f${m[0]}" stroke="${m[1]}" stroke-width="3" marker-end="url(#ah${m[0]})"/><text id="t${m[0]}" fill="${m[1]}" font-size="13" font-weight="600" text-anchor="middle"></text>`).join("")}`;
 const PRB=$("vpre");PRE.forEach((p,i)=>{const b=document.createElement("button");b.textContent=p[0];b.onclick=()=>{cur=p;$("vh").value=p[3];$("vv").value=p[4];[...PRB.children].forEach((c,j)=>c.classList.toggle("on",i==j));upd()};PRB.append(b)});PRB.children[0].classList.add("on");
 function upd(){const h=+$("vh").value,V=+$("vv").value,v=V/3.6,fl=$("vfl").checked,m=cur[1],S=cur[2],r=rho(h),W=m*G0,q=.5*r*v*v,
@@ -3751,17 +3782,24 @@ $("gneg").innerHTML="Un g négatif est une accélération qui tire le corps vers
 /* ===== Page Ordres de grandeur ===== */
 SE("osee",["{atmosphere|Atmosphère et Mach}","{records|Histoire et records}","{convertisseur|Convertisseur}","{chasseurs|Chasseurs}","{vol|Comment vole un avion}","{quiz|Quiz}"]);
 $("onums").innerHTML=[["36,6 m","le premier vol des frères Wright (17 décembre 1903, 12 s) : moins que l’envergure d’un A380 (79,8 m)"],["0,3 s","pour qu’un A320 en croisière (≈ 230 m/s) parcoure la longueur d’un A380 (72,7 m)"],["13 %","d’une piscine olympique (2 500 m³) : le carburant maximal d’un A380 (320 000 L)"]].map(x=>"<div><b>"+x[0]+"</b><span>"+x[1]+"</span></div>").join("");
-/* Barre logarithmique : le texte affiche la vraie valeur */
-const LOGB=(id,rows,min,max,unit)=>{const L=v=>3+97*(Math.log(v)-Math.log(min))/(Math.log(max)-Math.log(min));BARS($(id),rows.map(r=>[r[0],L(r[1]),r[1].toLocaleString("fr-FR")+" "+unit+(r[2]?" · "+r[2]:""),r[3]]))};
-LOGB("ovit",[["Usain Bolt (pointe)",44.7,"",0],["TGV (record sur rail, 2007)",574.8,"",0],["Airbus A320 en croisière",830,"Mach 0,78",0],["Vitesse du son, niveau de la mer",1225,"Mach 1",1],["Stapp sur son traîneau-fusée (1954)",1017,"",0],["Concorde (Mach 2,04)",2179,"",0],["SR-71 (record, 1976)",3530,"",0],["X-15 (record, 1967)",7274,"Mach 6,7",0]].sort((a,b)=>a[1]-b[1]),30,10000,"km/h");
-LOGB("oalt",[["Mont Blanc",4806,"",0],["Everest",8849,"",0],["Avion de ligne (≈ FL 390)",11900,"",1],["Concorde",18000,"",0],["U-2",21000,"environ",0],["Limite de Kármán",100000,"frontière de l’espace",0]],3000,120000,"m");
-LOGB("omas",[["Wright Flyer (à vide)",AVI.get("flyer").vide*1000,"",0],["Cessna 172",AVI.get("c172").mtow*1000,"",0],["Rafale",AVI.get("rafale").mtow*1000,"",0],["Airbus A320",AVI.get("a320").mtow*1000,"",1],["Airbus A380",AVI.get("a388").mtow*1000,"",0],["Antonov An-225",AVI.get("an225").mtow*1000,"",0]],200,800000,"kg");
-LOGB("oenv",[["Rafale",AVI.B("rafale"),"",0],["Wright Flyer",AVI.B("flyer"),"",0],["Airbus A320",AVI.B("a320"),"",1],["Airbus A380",AVI.B("a388"),"",0],["Antonov An-225",AVI.B("an225"),"",0],["Spruce Goose (H-4)",AVI.B("h4"),"",0],["Stratolaunch Roc",AVI.B("roc"),"",0]],8,150,"m");
-
 /* masse : silhouettes (surface proportionnelle à la masse) et balance */
 addEventListener("load",()=>{const L=[["c172","Cessna 172",1.157],["rafale","Rafale",24.5],["a320","A320",78],["a380","A380",575],["an225","An-225",640]],d=document.createElement("div");d.className="blk";d.innerHTML='<h3>La balance</h3><div class="msil">'+L.map((x,i)=>'<button data-i="'+i+'">'+PIC(x[0],Math.sqrt(x[2]/640)*150,"#4aa3ff")+"<b>"+x[1]+"</b>"+x[2].toLocaleString("fr-FR")+' t</button>').join("")+'</div><div class="bal"></div>';const va=[...$("ordres").querySelectorAll("h2,h3")].find(h=>h.textContent.trim()=="Voir aussi");va?(va.closest(".blk")||va).before(d):$("ordres").append(d);
  const set=i=>{const x=L[i],n=x[2]/6;d.querySelectorAll("button").forEach((b,k)=>b.classList.toggle("on",k==i));d.querySelector(".bal").innerHTML='<div class="pan">'+PIC(x[0],70,"#ffb347")+'</div><div class="pan el">'+(n<1?'<span style="font-size:11px">🐘</span>':"🐘".repeat(Math.round(n)))+'</div><i></i><p>'+x[1]+" : "+x[2].toLocaleString("fr-FR")+" t</p><p>≈ "+n.toLocaleString("fr-FR",{maximumFractionDigits:n<10?1:0})+" éléphant(s) de 6 t</p>"};
  d.querySelectorAll("button").forEach((b,i)=>b.onclick=()=>set(i));set(4)});
+
+addEventListener("load",()=>{const bal=[...$("ordres").querySelectorAll(".blk")].find(b=>b.querySelector(".msil"));
+ ["ovit","oalt","omas","oenv"].forEach(i=>{if(i!="ovit")$(i).closest(".blk").hidden=true});
+ const h=$("ovit").closest(".blk");h.querySelector("h3").textContent="Comparer";$("ovit").className="";
+ h.querySelector("h3").insertAdjacentHTML("afterend",'<div class="chips" id="otab"></div>');
+ const fr=n=>n.toLocaleString("fr-FR"),P=[...Array(4)].map(()=>document.createElement("div"));$("ovit").append(...P);
+ const V=[["Usain Bolt",44.7],["TGV (record)",574.8],["A320 en croisière",830],["Stapp, traîneau-fusée",1017],["Vitesse du son",1225],["Concorde",2179],["SR-71",3530],["X-15",7274]],ang=v=>-90+180*Math.log(v/30)/Math.log(10000/30);
+ const C=["#8fa1c0","#c084fc","#ffb347","#ff7a7a","#e8eef8","#5fd0a0","#4aa3ff","#f472b6"],pt=(v,r)=>{const t=Math.PI*(1-Math.log(v/30)/Math.log(10000/30));return[300+r*Math.cos(t),270-r*Math.sin(t)]};
+ P[0].innerHTML='<svg class="ocp ocv" viewBox="0 0 600 292"><path d="M80 270A220 220 0 0 1 520 270" fill="none" stroke="#3b5784" stroke-width="10"/>'+V.map((x,i)=>{const[a,b]=pt(x[1],220),[c,d]=pt(x[1],248);return'<path d="M300 270L'+a+" "+b+'" stroke="'+C[i]+'" stroke-width="2.5"/><circle cx="'+a+'" cy="'+b+'" r="7" fill="'+C[i]+'"/><text x="'+c+'" y="'+(d+5)+'" text-anchor="middle" font-size="14" font-weight="700" fill="'+C[i]+'">'+(i+1)+"</text>"}).join("")+'<circle cx="300" cy="270" r="12" fill="#ffb347"/></svg><div class="ocl">'+V.map((x,i)=>'<div><i style="background:'+C[i]+'">'+(i+1)+"</i><span>"+x[0]+"</span><b>"+fr(x[1])+" km/h</b></div>").join("")+'</div><p class="src">Cadran en échelle logarithmique.</p>';
+ P[1].innerHTML='<svg class="ocp" viewBox="0 0 400 390"><defs><linearGradient id="ocg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4a86c8"/><stop offset="1" stop-color="#050b1c"/></linearGradient></defs><rect width="400" height="390" rx="10" fill="url(#ocg)"/>'+[["Mont Blanc",4806],["Everest",8849],["Avion de ligne",11900],["Concorde",18000],["U-2 (environ)",21000],["Limite de Kármán",100000]].map(([n,a])=>{const y=370-350*Math.log(a/3000)/Math.log(40);return'<path d="M20 '+y+'H190" stroke="#ffb347" stroke-dasharray="3 4"/><circle cx="190" cy="'+y+'" r="4" fill="#ffb347"/><text x="200" y="'+(y+4)+'" font-size="12" fill="#fff">'+n+" · "+fr(a)+" m</text>"}).join("")+"</svg>";
+ P[2].append(...[...bal.children].slice(1));bal.hidden=true;
+ P[3].innerHTML=[["Rafale","rafale"],["Wright Flyer","flyer"],["Airbus A320","a320"],["Airbus A380","a388"],["Antonov An-225","an225"],["Spruce Goose","h4"],["Stratolaunch Roc","roc"]].map(([n,id])=>[n,AVI.B(id)]).sort((a,b)=>a[1]-b[1]).map(([n,b])=>'<div class="env"><span>'+n+" · "+fr(b)+' m</span><i style="width:'+b/1.18+'%"></i></div>').join("");
+ ["Vitesse","Altitude","Masse","Envergure"].forEach((n,i)=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>{P.forEach((p,k)=>p.hidden=k!=i);[...$("otab").children].forEach((c,k)=>c.classList.toggle("on",k==i))};$("otab").append(b)});$("otab").firstChild.click();
+ const sb=$("oplan").querySelector(".vz"),ch=$("opch");sb.classList.add("opg");GRP(ch)});
 
 /* ===== Page Quiz : banque de questions (c = catégorie, l = page à relire) =====
    Format : [catégorie, question, [réponses], index de la bonne réponse, explication, page liée] */
@@ -3972,7 +4010,7 @@ TL("cttl",[["1974","Turkish 981 : la porte de soute du DC-10 s’ouvre en vol"],
   $("cthist").innerHTML='<p class="vst" style="display:block;margin:14px 0 4px">Morts par décennie pour la sélection (avant 2000, seuls les accidents les plus meurtriers sont dans la carte).</p><svg viewBox="0 0 640 96" role="img" aria-label="Morts par décennie">'+ds.map((d,i)=>{const v=D[d]||0,h=v/mx*56,on=d<=F.until;return'<g><rect x="'+(i*64+10)+'" y="'+(66-h).toFixed(1)+'" width="44" height="'+Math.max(h,v?1:0).toFixed(1)+'" fill="'+(on?"#ffb347":"#3a2f1c")+'"><title>'+d+"s : "+nf(v)+" morts</title></rect><text x=\""+(i*64+32)+'" y="'+(62-h).toFixed(1)+'" text-anchor="middle" font-size="9.5" fill="#8fa1c0">'+(v?nf(v):"")+'</text><text x="'+(i*64+32)+'" y="84" text-anchor="middle" font-size="10" fill="#8fa1c0">'+d+"s</text></g>"}).join("")+"</svg>"}
  function det(){const p=ALL.find(q=>q.id==sel);
   const nb=p?ALL.filter(q=>ok(q)&&Math.hypot(q.xy[0]-p.xy[0],q.xy[1]-p.xy[1])<5):[],i=nb.indexOf(p);
-  setTimeout(()=>{if(nb.length<2||i<0)return;const n=document.createElement("div");n.className="chips";n.innerHTML='<button aria-label="Accident précédent">‹</button><span>'+(i+1)+" / "+nb.length+' au même endroit</span><button aria-label="Accident suivant">›</button>';n.querySelectorAll("button").forEach((b,k)=>b.onclick=()=>{sel=nb[(i+(k?1:-1)+nb.length)%nb.length].id;pts();det()});const c=$("ctdet").querySelector(".ctcard");if(c)c.prepend(n)});$("ctdet").innerHTML=p?'<div class="ctcard" style="border-left-color:'+CAT[p.c][1]+'"><b>'+p.n+'</b><span class="ctm">'+p.dt+" · "+(p.t?"<b>"+nf(p.t)+"</b> morts : "+nf(p.b)+" à bord, "+nf(p.g)+" au sol":"aucun mort")+" · "+p.lieu+(p.ap?" (position approximative *)":"")+'</span><span class="ctm">'+(p.ty=="M"?"Avion militaire":"Avion civil")+(p.ph!="?"?" · "+PH[p.ph]:"")+" · catégorie : "+CAT[p.c][0].toLowerCase()+"</span>"+(p.ca?"<p><b>Cause :</b> "+p.ca+".</p>":'<p class="vst" style="display:block">Cause non détaillée dans cette carte : voir le rapport de l’enquête officielle.</p>')+(p.ch?"<p><b>Ce qui a changé :</b> "+p.ch+".</p>":"")+(p.ca&&!p.old?'<p class="ctm">Résumé non recoupé source par source *</p>':"")+"</div>":'<p class="vst" style="display:block">Clique sur un point pour voir l’accident. La taille du point suit le nombre de morts ; un anneau supplémentaire indique des victimes au sol. Les cercles numérotés regroupent plusieurs accidents proches : un clic zoome. Molette ou boutons pour zoomer, glisser pour déplacer la carte ; au clavier, les flèches passent d’un accident à l’autre.</p>'}
+  queueMicrotask(()=>{if(nb.length<2||i<0)return;const n=document.createElement("div");n.className="chips";n.innerHTML='<button aria-label="Accident précédent">‹</button><span>'+(i+1)+" / "+nb.length+' au même endroit</span><button aria-label="Accident suivant">›</button>';n.querySelectorAll("button").forEach((b,k)=>b.onclick=()=>{const z=$("ctdet");z.style.minHeight=z.offsetHeight+"px";z.classList.add("noan");sel=nb[(i+(k?1:-1)+nb.length)%nb.length].id;pts();det()});const c=$("ctdet").querySelector(".ctcard");if(c)c.prepend(n)});$("ctdet").innerHTML=p?'<div class="ctcard" style="border-left-color:'+CAT[p.c][1]+'"><b>'+p.n+'</b><span class="ctm">'+p.dt+" · "+(p.t?"<b>"+nf(p.t)+"</b> morts : "+nf(p.b)+" à bord, "+nf(p.g)+" au sol":"aucun mort")+" · "+p.lieu+(p.ap?" (position approximative *)":"")+'</span><span class="ctm">'+(p.ty=="M"?"Avion militaire":"Avion civil")+(p.ph!="?"?" · "+PH[p.ph]:"")+" · catégorie : "+CAT[p.c][0].toLowerCase()+"</span>"+(p.ca?"<p><b>Cause :</b> "+p.ca+".</p>":'<p class="vst" style="display:block">Cause non détaillée dans cette carte : voir le rapport de l’enquête officielle.</p>')+(p.ch?"<p><b>Ce qui a changé :</b> "+p.ch+".</p>":"")+(p.ca&&!p.old?'<p class="ctm">Résumé non recoupé source par source *</p>':"")+"</div>":'<p class="vst" style="display:block">Clique sur un point pour voir l’accident. La taille du point suit le nombre de morts ; un anneau supplémentaire indique des victimes au sol. Les cercles numérotés regroupent plusieurs accidents proches : un clic zoome. Molette ou boutons pour zoomer, glisser pour déplacer la carte ; au clavier, les flèches passent d’un accident à l’autre.</p>'}
  const setvb=v=>{vb=v;svg.setAttribute("viewBox",vb.map(n=>+n.toFixed(2)).join(" "));pts()};
  const clamp=v=>{const w=Math.min(1000,Math.max(30,v[2])),h=w*.52;return[Math.min(1000-w,Math.max(0,v[0])),Math.min(520-h,Math.max(0,v[1])),w,h]};
  const tween=to=>{cancelAnimationFrame(raf);const from=vb.slice();to=clamp(to);if(matchMedia("(prefers-reduced-motion:reduce)").matches){setvb(to);return}
@@ -5499,7 +5537,7 @@ SE("rysee",["{decollage|Cet avion peut-il décoller d’ici ?}","{aeroports|Aér
  $("rymode").onclick=e=>{const b=e.target.closest("button");if(!b)return;mode=+b.dataset.m;$("rymode").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x==b));draw()};$("rybase").onchange=draw;draw();
  $("rysrc").textContent="Les cercles sont tracés sur la sphère (distance du grand cercle, rayon terrestre 6 371 km) puis projetés sur la carte : ils paraissent déformés, mais toutes les distances à la base sont exactes. Portées annoncées par les constructeurs, hors réserves et vent ; les valeurs marquées * ne sont pas recoupées. Un aller-retour sans escale exige la moitié de la portée dans chaque sens, au mieux. Les 20 plus grands aéroports sont les points blancs. Chaque avion a sa propre couleur, la même dans le bouton, sur la carte et dans la liste.";window.RYX={BASES,circle,dest,dist,AC,WP}})();
 
-addEventListener("load",()=>{const ch=$("rych"),m=$("rymap").parentNode,g=document.createElement("div"),side=document.createElement("div"),q=document.createElement("input");g.className="ryg";q.type="search";q.placeholder="Chercher un avion…";q.oninput=()=>ch.querySelectorAll("button").forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q.value.toLowerCase()));m.before(g);side.append(q,ch);g.append(side,m)});
+addEventListener("load",()=>{const ch=$("rych"),m=$("rymap").parentNode,g=document.createElement("div");g.className="ryg";m.before(g);g.append(ch,m);GRP(ch)});
 
 /* ===== Page : Simulateur de mission ===== (moteur : features/mission-engine.js, données : data/mission-data.js) */
 SE("mssee",["{rafale|Rafale}","{mirage|Mirage 2000}","{a330mrtt|A330 MRTT}","{rayon|Rayon d’action}","{bases|Bases et porte-avions}","{transport|Transport et ravitailleurs}"]);
@@ -5996,7 +6034,7 @@ SE("dcsee",["{vol|Comment vole un avion}","{atmosphere|Atmosphère}","{aeroports
  box.innerHTML='<div class="chips" id="hzf"></div><div class="fsc"><svg id="frsvg" viewBox="0 0 '+W+" "+H+'" style="min-width:'+W*.82+'px">'+g+'</svg></div><div class="fdt" id="frdt" aria-live="polite"></div><p class="src">Passe sur un jalon (ou touche-le) pour les détails ; les flèches du clavier passent d’un jalon à l’autre. Dates : chronologies usuelles de l’aviation, non recoupées une à une *.</p>';
  const sil=id=>{const a=SILX.AC.find(q=>q[0]==id);if(!a)return"";const sh=SILX.shape(a[2],a[3],a[4]),S=1.45;return'<figure><svg viewBox="'+(-a[3]/2)+" 0 "+a[3]+" "+a[2]+'" width="'+a[3]*S+'" height="'+a[2]*S+'"><path d="'+sh.d+'" fill="#0d1628" stroke="#ffb347" stroke-width="'+1.4/S+'" stroke-linejoin="round"/></svg><figcaption>'+fr(a[3])+" m d’envergure</figcaption></figure>"};
  const IMG={"Wright Flyer":0,"Blériot XI":1,"Lindbergh":2,"Douglas DC-3":3},photo=i=>{const x=PHOTOS.frise[i];return'<figure class=fph><img src="images/'+x[0]+'" alt="'+x[1]+'" decoding=async><figcaption>'+x[1]+"</figcaption></figure>"};
- const shot=e=>{const R=PHOTOS.records||[],x=e[1]=="Lockheed SR-71"?R[0]:e[1]=="Bell X-1"?R[1]:(PHOTOS[e[4]]&&e[4]!="records"&&e[4]!="catastrophes"?PHOTOS[e[4]][0]:null);return x?'<figure class=fph><img src="images/'+x[0]+'" alt="'+x[1]+'" decoding=async><figcaption>'+x[1]+"</figcaption></figure>":""};
+ const shot=e=>{const R=PHOTOS.records||[],x=e[1]=="Accident du Concorde"?PHOTOS.catastrophes[0]:e[1]=="Boeing 787"?["liners/b787-air-canada.jpg","Boeing 787 d’Air Canada"]:e[1]=="Airbus A350"?["liners/a350-1000-airbus.jpg","Airbus A350-1000"]:e[1]=="Antonov An-225"?["an225/an225-decollage.jpg","Antonov An-225"]:e[1]=="Lockheed SR-71"?R[0]:e[1]=="Bell X-1"?R[1]:(PHOTOS[e[4]]&&e[4]!="records"&&e[4]!="catastrophes"?PHOTOS[e[4]][0]:null);return x?'<figure class=fph><img src="images/'+x[0]+'" alt="'+x[1]+'" decoding=async><figcaption>'+x[1]+"</figcaption></figure>":""};
  const evs=[...box.querySelectorAll(".fev")];let cur=-1;
  const set=i=>{if(i==cur)return;cur=i;const e=EV[i];evs.forEach(v=>v.classList.toggle("on",+v.dataset.i==i));
   $("frdt").style.borderLeftColor=TH[e[3]][1];$("frdt").innerHTML='<div><time style="color:'+TH[e[3]][1]+'">'+e[0]+"</time><h3>"+e[1]+"</h3><p>"+e[2]+(MORE[e[1]]?" "+MORE[e[1]]:"")+"</p><span class=ftag>"+TH[e[3]][0]+"</span>"+(e[4]&&e[4]!="records"&&document.getElementById(e[4])?' <a href="#'+e[4]+'">Voir la page →</a>':"")+"</div>"+(IMG[e[1]]!=null?photo(IMG[e[1]]):shot(e)||(e[5]?sil(e[5]):""))};

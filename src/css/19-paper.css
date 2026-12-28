@@ -23,3 +23,5 @@ html.paper #plane{filter:brightness(.38) sepia(.35)}
 /* blueprints : traits à l’encre bleue */
 html.paper{--plan:#24375a}
 html.paper [fill="#cfe0f5"]{fill:var(--plan)}
+
+html.paper .bar i,html.paper .bar2 i{background:#2b5b93!important}html.paper .bar i.hi{background:#c9781c!important}

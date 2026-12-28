@@ -4,7 +4,7 @@ const fr=(n,d=0)=>n.toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFract
 const rho=h=>h<=11000?1.225*Math.pow(1-2.25577e-5*h,4.2559):.3639*Math.exp(-(h-11000)/6341.6);
 const Tk=h=>h<=11000?288.15-.0065*h:216.65,snd=h=>Math.sqrt(1.4*287.05*Tk(h));
 const PLN="M30 0 14-4-2-22-10-22-4-3-24-1-28-8-33-8-28 0-33 8-28 8-24 1-4 3-10 22-2 22 14 4Z";
-const plane=(x,y,s,r,c)=>`<path d="${PLN}" transform="translate(${x} ${y}) rotate(${r||0}) scale(${s})" class="${c||"avs"}"/>`;
+const plane=(x,y,s,r,c)=>{const a=SILX.AC.find(q=>q[0]=="rafale"),z=26*s/a[2];return`<g transform="translate(${x} ${y}) rotate(${(r||0)+90}) scale(${z}) translate(0 ${-a[2]/2})"><path d="${SILX.shape(a[2],a[3],a[4]).d}" fill="#13264d" stroke="#cfe0f5" stroke-width="${1.3/z}" class="${c||""}"/></g>`};
 const mk=(box,ctl,body,h)=>{box.innerHTML=`<div class="vz">${ctl||""}<svg viewBox="0 0 520 ${h||230}">${body}</svg><p class="vst"></p></div>`;return{svg:box.querySelector("svg"),msg:box.querySelector(".vst"),q:s=>box.querySelector(s),qa:s=>[...box.querySelectorAll(s)]}};
 const sl=(id,t,mn,mx,st,v)=>`<label>${t} <b data-o="${id}"></b><input type="range" data-i="${id}" min="${mn}" max="${mx}" step="${st}" value="${v}"></label>`;
 const chips=a=>`<div class="chips">${a.map((x,i)=>`<button data-c="${i}"${i?"":' class="on"'}>${x}</button>`).join("")}</div>`;
@@ -99,7 +99,7 @@ SVD[7]=box=>{const m=mk(box,`${chips(["Radar adverse","Laser","Missile infraroug
    if(on)s+=[0,1,2].map(i=>`<circle cx="${cx-60}" cy="${cy}" r="8" fill="none" stroke="#ffb347" stroke-width="2"><animate attributeName="r" from="8" to="90" dur="1.8s" begin="${i*.6}s" repeatCount="indefinite"/><animate attributeName="opacity" from=".9" to="0" dur="1.8s" begin="${i*.6}s" repeatCount="indefinite"/></circle>`).join("")}
   if(k==1){s+=`<g><circle cx="${cx}" cy="22" r="8" fill="#ff7a7a"/><text x="${cx+16}" y="26" class="tre">laser</text><path d="M${cx} 30V${cy-30}" stroke="#ff7a7a" stroke-width="2"><animate attributeName="opacity" values="1;.2;1" dur=".5s" repeatCount="indefinite"/></path></g>`}
   if(k==2){s+=`<g id="irg"></g>`;t0=null}
-  s+=`<text x="24" y="218" class="tbl">${on?"détection à 360° : radar, laser, infrarouge":"sans alerte, l’avion ne voit pas la menace"}</text>`;
+  s+=`<text x="24" y="218" class="tbl">${on?"détection à 360° : radar, laser, infrarouge":"Sans alerte, l’avion ne voit pas la menace"}</text>`;
   m.svg.innerHTML=s;m.msg.className="vst"+(on?"":" bad");
   m.msg.textContent=!on?"Sans suite de guerre électronique, la menace n’est détectée qu’à vue ou par un autre appareil.":k==0?"Un récepteur d’alerte radar identifie l’émission ; le brouilleur (antennes à balayage électronique) brouille la poursuite adverse.":k==1?"Un détecteur d’alerte laser prévient le pilote qu’un dispositif l’éclaire (télémètre, désignation) : il peut réagir par une manœuvre.":"Le détecteur de départ missile (DDM-NG, deux capteurs près de la dérive) repère la flamme ; l’avion lâche des leurres infrarouges qui attirent le missile."};
  run(box,(dt,t)=>{if(k!=2)return;if(t0==null)t0=t;const on=m.q('[data-i="sp"]').checked,p=((t-t0)%4)/4,cx=300,cy=115,L=(a,b,u)=>a+(b-a)*u,q=.45;

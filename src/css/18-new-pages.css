@@ -245,3 +245,16 @@ body{font-variant-numeric:tabular-nums}
 
 .cad{display:flex;justify-content:center;gap:16px}.cad svg{width:120px}
 #vsvg.dec>:not(.air):not(defs){animation:vdec 1.6s ease-in infinite}@keyframes vdec{to{translate:0 22px}}
+
+#elbox .vsl{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}#elsvg{touch-action:none;cursor:ns-resize;max-height:82vh;width:100%}
+.wf{display:grid;grid-template-columns:repeat(36,minmax(0,1fr));gap:3px}.wf span{animation:none;text-align:center}.wf svg{max-width:100%}.wf .vide{border:1px dashed #8fa1c0;border-radius:4px}
+.pct{display:flex;justify-content:space-between;margin-bottom:10px;font-size:2rem}.pct b:last-child{text-align:right}.pct span{display:block;font-size:.85rem;font-weight:400}
+.cols u{writing-mode:horizontal-tb;font-size:13px;font-weight:700;margin-top:6px}
+.tx .dur{top:98px;bottom:auto;height:6px}
+#ctdet.noan *{animation:none!important;transition:none!important}
+.ocp{display:block;margin:0 auto;width:100%;max-width:520px}.env{text-align:center;margin:10px 0}.env i{display:block;height:9px;margin:3px auto 0;background:#4aa3ff;clip-path:polygon(0 100%,48% 0,52% 0,100% 100%)}
+.opg{display:grid;grid-template-columns:220px minmax(0,1fr);gap:8px 14px;align-content:start}.opg>*{grid-column:2}.opg>#opch{grid-column:1;grid-row:1/span 4}
+#opch,.ryg #rych{display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px;max-height:60vh;overflow-y:auto}#opch button{text-align:left;flex:none}#opch button[hidden]{display:none}#opch h4,#rych h4{margin:8px 0 2px;color:#ffb347}#opch input{width:100%}
+@media(max-width:760px){.opg{grid-template-columns:1fr}.opg>*,.opg>#opch{grid-column:1;grid-row:auto}.wf{grid-template-columns:repeat(18,minmax(0,1fr))}}
+
+.ocv{max-width:600px}.ocl{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:6px 18px}.ocl div{display:flex;align-items:center;gap:8px}.ocl i{font-style:normal;font-weight:700;color:#0b1830;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;flex:none}.ocl b{margin-left:auto}

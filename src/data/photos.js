@@ -34,6 +34,6 @@ const PHOTOS={
  b747:[["compagnies/b747-lufthansa.jpg","Boeing 747-8 de Lufthansa",1.5,"top",1200],["incendie/b747-supertanker-retardant.webp","Boeing 747 Supertanker : un 747 transformé en bombardier d’eau",1.5,"mid",1200]],
  b777:[["compagnies/b777-emirates.jpg","Boeing 777 d’Emirates",1.462,"top",1800],["b777/b777-air-france-atterrissage.jpg","Boeing 777 d’Air France à l’atterrissage",1.502,"top",1000],["b777/b777-qatar-airways-gros-plan.jpg","Boeing 777 de Qatar Airways, gros plan",1.636,"mid",2048]],
  incendie:[["canadair/cl-415-larguage.jpg","Canadair CL-415 en largage",1.499,"top",2555],["incendie/dc-10-largage.jpg","DC-10 en largage",1.877,"top",2048]],
- catastrophes:[["concorde/concorde-decollage.jpg","Le Concorde au décollage",1.733,"top",5048]],
+ catastrophes:[["concorde/concorde-accident.jpg","Concorde d’Air France en feu au décollage, 25 juillet 2000",1.597,"top",1800],["concorde/concorde-decollage.jpg","Le Concorde au décollage",1.733,"top",5048]],
  dash8:[["dash8/dash-8-largage-incendie.jpg","Dash 8 Q400 MR en largage sur un feu",1.5,"top",2048],["dash8/dash-8-virage.jpg","Dash 8 Q400 MR en virage",1.496,"top",4000],["dash8/dash-8-pelicandrome.webp","Dash 8 au pélicandrome",1.333,"mid",2048]]
 };
