@@ -1,0 +1,30 @@
+<section id="ils">
+  <h2>L’ILS, atterrir sans voir</h2>
+  <p class="sub">Deux émetteurs au sol dessinent un chemin radio jusqu’à la piste : l’Instrument Landing System.</p>
+  <div class="blk"><h3>Suivre les deux faisceaux</h3><p>Déplacer l’avion : les losanges violets montrent <b>où se trouve le bon chemin</b>.</p>
+   <div class="ils-g"><svg id="ils-v" class="ils-s" viewBox="0 0 600 340"></svg><svg id="ils-p" class="ils-s" viewBox="0 0 200 226"></svg></div>
+   <p><label>Gauche ↔ droite <input type="range" id="ils-x" min="-10" max="10" value="6"></label> <label>Bas ↕ haut <input type="range" id="ils-y" min="-10" max="10" value="5"></label></p></div>
+  <div class="ils-c">
+   <div><h3>Localizer</h3><p><b>Gauche ou droite.</b> Au-delà du bout de piste, dans l’axe. 108,10 à 111,95 MHz.</p></div>
+   <div><h3>Glide</h3><p><b>Trop haut ou trop bas.</b> Sur le côté, environ 300 m après le seuil. Pente habituelle : 3°.</p></div>
+   <div><h3>ILS n’est pas autoland</h3><p>L’ILS <b>indique</b> le chemin. Le pilote, ou le pilote automatique, le <b>suit</b>. L’autoland ajoute l’arrondi et le toucher.</p></div></div>
+  <div class="blk"><h3>Les catégories : jusqu’où descendre sans voir</h3><div id="ils-cat"></div><svg id="ils-br" class="ils-s" viewBox="0 0 600 260"></svg><p id="ils-ct"></p></div>
+  <div class="blk"><h3>Même signal, procédures différentes</h3><p>L’ILS guide <b>de la même manière</b> en CAT I, II et III. Ce qui change : la fiabilité exigée, l’avion, l’équipage et l’organisation au sol.</p>
+   <div class="ils-c">
+   <div><h3>Pourquoi pas la CAT III partout ?</h3><p>Émetteurs doublés et surveillés, alimentation sans coupure, balisage renforcé, points d’arrêt reculés, contrôles en vol réguliers. La dépense se justifie surtout là où le brouillard est fréquent et le trafic important.</p></div>
+   <div><h3>Et dans l’avion</h3><p>Équipements redondants, certification, entretien. L’équipage doit être formé puis contrôlé régulièrement.</p></div>
+   <div><h3>Le coût d’un autoland</h3><p>Pas de taxe en soi, mais il demande des essais réguliers pour garder l’avion apte et, par faible visibilité, plus d’espace entre les arrivées : la piste en reçoit moins.</p></div>
+   <div><h3>Par beau temps</h3><p>Un autoland reste possible, mais le signal n’est pas forcément protégé : l’équipage reste prêt à reprendre la main.</p></div></div></div>
+  <div class="blk"><h3>Une approche, pas à pas</h3><ol class="ils-f">
+   <li><b>Préparer</b>Fréquence de la piste et minimums de la carte, entrés par l’équipage.</li>
+   <li><b>Rejoindre</b>Guidage du contrôleur ou plan de vol : l’ILS ne fait pas le virage.</li>
+   <li><b>Armer APPR</b>L’avion capte d’abord le localizer, puis le glide.</li>
+   <li><b>« Approaching minimums »</b>La décision approche.</li>
+   <li><b>« Minimums »</b>Piste en vue : on continue. Sinon : remise de gaz.</li>
+   <li><b>Arrondi et roulage</b>À la main, ou en autoland (Flare puis Rollout).</li></ol></div>
+  <div class="ils-c">
+   <div><h3>Procédures faible visibilité (LVP)</h3><p>Avions et véhicules attendent plus loin de la piste pour ne pas perturber le signal ; arrivées plus espacées.</p></div>
+   <div><h3>Panne en approche</h3><p><b>Fail-passive</b> : l’automatisme se retire sans à-coup, le pilote reprend. <b>Fail-operational</b> : il continue malgré la panne.</p></div>
+   <div><h3>HUD</h3><p>Les informations sont projetées sur une vitre devant le pilote, qui garde les yeux dehors.</p></div></div>
+  <p>Schémas originaux et simplifiés*. Catégories : EASA et OACI. Autres valeurs usuelles* ; les minimums réels sont ceux de la carte d’approche.</p>
+</section>

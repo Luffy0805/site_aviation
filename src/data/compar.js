@@ -5,6 +5,7 @@
 const CPXOK={an225:"mhyd",a320:"mhyd",a380:"hyd",c17:"pvmhyd",c5:"mhyd",f22:"pmhyd"};
 const CPX={
 an225:["6 membres d’équipage",800,"6 × Progress D-18T",18.1,1988],
+a350:["300 à 350 passagers (3 classes)",903,"2 × Trent XWB-84",17.05,2013],
 a380:["525 passagers (3 classes)",900,"4 × Trent 900 ou GP7200",24.1,2005],
 b747:["410 passagers (3 classes)",910,"4 × GEnx-2B",19.4,2010],
 b777:["365 passagers",900,"2 × GE90-115B",18.5,2003],

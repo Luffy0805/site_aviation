@@ -1,6 +1,6 @@
 /* ===== Page Comparateur d'avions (SILX : dimensions et formes ; AVI : masses, portées, décollage ; CPX : compléments) ===== */
 (()=>{
- const AC=SILX.AC,fr=(n,d=1)=>n.toLocaleString("fr-FR",{maximumFractionDigits:d}),K={a380:"a388",b747:"b748",b777:"b77w",a330:"a332",b737:"b738",c5:"c5m"},C=["#4aa3ff","#ffb347"];
+ const AC=SILX.AC,fr=(n,d=1)=>n.toLocaleString("fr-FR",{maximumFractionDigits:d}),K={a350:"a359",a380:"a388",b747:"b748",b777:"b77w",a330:"a332",b737:"b738",c5:"c5m"},C=["#4aa3ff","#ffb347"];
  const A=$("cxa"),B=$("cxb");AC.forEach(a=>{A.add(new Option(a[1],a[0]));B.add(new Option(a[1],a[0]))});A.value="a320";B.value="b737";
  const data=a=>{const id=a[0],v=AVI.get(K[id]||id)||{},x=CPX[id]||[],p=v.portee!=null?v.portee:x[5];
   return{a,n:a[1],len:a[2],env:a[3],vide:v.vide,mtow:v.mtow,s0:v.s0,po:p,poS:v.portee==null||v.rt==0,pax:x[0],vit:x[1],mot:x[2],h:x[3],y:x[4],ok:CPXOK[id]||""}};
@@ -46,3 +46,8 @@
  A.onchange=B.onchange=draw;$("cxw").onclick=()=>{const t=A.value;A.value=B.value;B.value=t;draw()};draw();
  SE("cxsee",["{ordres|Ordres de grandeur}","{rayon|Rayon d’action}","{decollage|Décollage}","{conso|Consommation}"]);
 })();
+
+addEventListener("load",()=>{["cxa","cxb"].forEach((id,k)=>{const s=document.getElementById(id),box=document.createElement("div");box.className="cx-list";
+ [...s.options].forEach(o=>{const b=document.createElement("button");b.type="button";b.textContent=o.text;b.dataset.v=o.value;b.onclick=()=>{s.value=o.value;["input","change"].forEach(t=>s.dispatchEvent(new Event(t,{bubbles:true})))};box.append(b)});
+ const maj=()=>box.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.v==s.value));s.addEventListener("change",maj);document.getElementById("compar").addEventListener("click",()=>setTimeout(maj));
+ GRP(box);maj();s.style.display="none";s.after(box)})});

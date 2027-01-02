@@ -17,7 +17,7 @@ TB("fzair",["Avion","Chargement","Rechargement","Remarque"],[
 ["{a400m|Airbus A400M}","≈ 20 000 L *","Sur pélicandrome ou aéroport","Renfort de crise avec un module amovible"],
 ["DC-10 (10 Tanker)","9 400 à 11 600 gal, soit ≈ 36 à 44 m³","Sur aéroport équipé","Un largage couvre environ 300 pieds sur un mile"],
 ["{b747|Boeing 747} Supertanker","19 600 gal, soit ≈ 74 m³","Sur aéroport équipé","Le plus gros jamais utilisé : largage en environ 6 s"]]);
-BARS($("fzcap"),[["Air Tractor AT-802",3,"≈ 3 000 L"],["Canadair CL-415",6.1,"6 137 L",1],["Dash 8 Q400 MR",10,"10 000 L",1],["C-130 MAFFS",11,"≈ 11 000 L"],["Be-200",12,"≈ 12 000 L"],["A400M + module *",20,"≈ 20 000 L"],["DC-10",44,"jusqu’à ≈ 44 000 L"],["Boeing 747 Supertanker",74,"≈ 74 000 L"]]);
+BARS($("fzcap"),[["Air Tractor AT-802",3,"≈ 3 000 L"],["Canadair CL-415",6.1,"6 137 L",1],["Dash 8 Q400 MR",10,"10 000 L",1],["C-130 MAFFS",11,"≈ 11 000 L"],["Be-200",12,"≈ 12 000 L"],["A400M + module",20,"≈ 20 000 L"],["DC-10",44,"jusqu’à ≈ 44 000 L"],["Boeing 747 Supertanker",74,"≈ 74 000 L"]]);
 $("fzsrc").innerHTML="Sources : Wikipédia (Aerial firefighting), USFS et NIFC via Wildfire Today, feuxdeforet.fr, ministère des Armées. Le plus lourd équivaut à environ 3 % d’une piscine olympique (2,5 millions de litres) ; le CL-415 à 0,25 %. <b>*</b> L’A400M : valeur du module de lutte annoncée, non recoupée. Les barres sont en milliers de litres ; les avions de la flotte française sont en orange.";
 /* Simulateur de largage */
 (()=>{const PRE=[["Canadair CL-415",6137,170,4,40],["Dash 8 Q400 MR",10000,230,5,45],["A400M + module",20000,260,6,60],["DC-10",43900,275,21,90]],fr=(n,d)=>n.toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -84,3 +84,19 @@ TB("fzroles",["","Canadair CL-415","Dash 8 Q400 MR"],[
 ["Où il est efficace","Près d’un plan d’eau (mer, lac, grand fleuve) : la noria est courte","N’importe où, grâce aux pélicandromes, mais avec une rotation plus longue"],
 ["Tactique type","Noria de 2 à 4 avions sur le front du feu","Ligne de retardant devant le front pour l’arrêter, protection d’enjeux"],
 ["Limite","Dépend de la distance à l’eau et des conditions d’écopage","Dépend de la distance à un pélicandrome et du temps de rechargement au sol"]]);
+
+/* la noria en scène : mêmes hypothèses que le graphique (FZA, FZC, FZR) */
+addEventListener("load",()=>{const at=$("fznor").previousElementSibling,d=document.createElement("div"),S=FZA.slice(1);at.before(d);
+ d.innerHTML='<div class="chips">'+S.map(a=>"<button>"+a[7]+'</button>').join("")+'</div><label>Distance au feu : <b></b> <input type="range" min="5" max="150" step="5" value="20"></label><svg viewBox="0 0 760 300" class="nor"></svg><div class="norn"></div>';
+ const bt=[...d.querySelectorAll("button")],rg=d.querySelector("input"),sv=d.querySelector("svg");let k=0;
+ const tree=(x,y)=>'<path d="M'+x+" "+y+'l7-18 7 18Z" fill="#2f7d4f"/>';
+ const build=()=>{const a=S[k],km=+rg.value,sx=440-km*2.5,scoop=!a[3];bt.forEach((b,i)=>b.classList.toggle("on",i==k));d.querySelector("label b").textContent=km+" km";
+  const path="M"+sx+" 215C"+sx+" 60 520 40 610 150C640 250 "+(sx+120)+" 290 "+sx+" 215Z";
+  sv.innerHTML='<rect width="760" height="300" rx="10" fill="#0e2a22"/>'+Array.from({length:40},(_,i)=>tree(470+i*67%270,150+i*41%120)).join("")
+  +'<g>'+[[590,190,42],[625,165,54],[665,195,40]].map(([x,y,r],i)=>'<path d="M'+(x-r)+" "+(y+20)+"Q"+(x-r*.6)+" "+(y-r*.3)+" "+(x-6)+" "+(y-r)+"Q"+x+" "+(y-r*.2)+" "+(x+r*.4)+" "+(y-r*.7)+"Q"+(x+r)+" "+y+" "+(x+r)+" "+(y+20)+'Z" fill="'+(i%2?"#ff7a2a":"#c2410c")+'"><animate attributeName="opacity" values="1;.7;1" dur="'+(.7+i*.2)+'s" repeatCount="indefinite"/></path>').join("")+"</g>"
+  +'<path d="M545 158L700 140" stroke="#ff5a8a" stroke-width="9" stroke-linecap="round" opacity=".85"/>'
+  +(scoop?'<ellipse cx="'+sx+'" cy="225" rx="62" ry="24" fill="#2463a8"/>':'<rect x="'+(sx-55)+'" y="214" width="110" height="18" fill="#3b4763"/><path d="M'+(sx-48)+' 223h96" stroke="#fff" stroke-dasharray="8 6"/>')
+  +'<text x="'+sx+'" y="270" text-anchor="middle" fill="#fff" font-size="13">'+(scoop?"plan d’eau : écopage":"base : remplissage")+'</text><path d="'+path+'" fill="none" stroke="#ffb347" stroke-width="2" stroke-dasharray="7 7"/><g><g transform="rotate(90)" >'+'<g transform="translate(-23 -23)">'+PIC(scoop?"cl415":k==1?"q400":k==2?"a400m":"dc10",46,"#fff")+'</g></g><animateMotion dur="'+Math.max(4,FZC(a,km,km)/3).toFixed(1)+'s" repeatCount="indefinite" rotate="auto" path="'+path+'"/></g>';
+  d.querySelector(".norn").innerHTML=[[Math.round(FZC(a,km,km))+" min","par rotation : "+Math.round(2*km/a[2]*60)+" de vol + "+a[4]+(scoop?" d’écopage et largage":" au sol *")],[(60/FZC(a,km,km)).toFixed(1).replace(".",","),"largages par heure"],[Math.round(FZR(a,km,km)).toLocaleString("fr-FR")+" L","par heure et par avion"]].map(x=>"<div><b>"+x[0]+"</b><span>"+x[1]+"</span></div>").join("")};
+ bt.forEach((b,i)=>b.onclick=()=>{k=i;build()});rg.oninput=build;build();
+ $("fzcap").innerHTML='<div class="flot">'+[["AT-802","at802",3000],["CL-415","cl415",6137],["Dash 8","q400",10000],["A400M","a400m",20000],["DC-10","dc10",43900]].map(([n,id,v])=>"<div>"+PIC(id,26+Math.sqrt(v)*.42,v==6137||v==10000||v==20000?"#ffb347":"#4aa3ff")+'<i style="width:'+Math.sqrt(v/43900)*100+'px;height:'+Math.sqrt(v/43900)*100+'px"></i><b>'+n+"</b><span>"+v.toLocaleString("fr-FR")+" L</span></div>").join("")+'</div><p class="vt">La surface de chaque goutte suit la quantité emportée. Orange : flotte française.</p>'});

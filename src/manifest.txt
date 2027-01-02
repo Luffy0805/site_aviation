@@ -19,6 +19,7 @@ css/16-savoirs.css
 css/17-effects.css
 css/18-new-pages.css
 css/19-paper.css
+css/20-ciel.css
 
 core/env.js
 core/content.js
@@ -72,6 +73,7 @@ fiches/constructeurs.js
 fiches/compagnies.js
 fiches/a400m.js
 fiches/a330mrtt.js
+fiches/a350.js
 fiches/a380.js
 fiches/an225.js
 fiches/gripen.js
@@ -97,6 +99,14 @@ pages/decollage/page.js
 pages/compar/page.js
 pages/aero/page.js
 pages/records/page.js
+pages/radio/page.js
+pages/piste/page.js
+data/lille-mesh.js
+pages/piste/piste3d.js
+pages/jet/page.js
+pages/ils/page.js
+pages/etsi/page.js
+pages/meteo/page.js
 data/maj.js
 core/maj.js
 pages/sources/page.js
@@ -122,3 +132,4 @@ features/hero-pause.js
 features/cockpit-hud.js
 features/glossaire.js
 features/theme.js
+features/sky.js

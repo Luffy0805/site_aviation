@@ -1,0 +1,15 @@
+<section id="piste">
+  <h2>Les marquages d’une piste</h2>
+  <p class="sub">L’aéroport de Lille-Lesquin en trois dimensions, avec ses marquages et son balisage. Cliquer un élément pour s’en approcher ; glisser pour tourner, molette pour zoomer.</p>
+  <div class="p3"><div class="p3-l" id="p3-l"></div><div><canvas id="p3-c" width="1000" height="560" aria-label="Piste en trois dimensions"></canvas><div id="p3-i"></div></div></div>
+  <p>Modèle de l’aérogare fourni, reste du site simplifié* ; trafic fictif. Source principale : lavionnaire.fr (marquages et balisage lumineux) ; rampe d’approche et ILS* non recoupés ici.</p>
+  <h3>La pente d’approche et le PAPI</h3><p>Entre deux réglages, un feu n’est ni franchement blanc ni franchement rouge : il paraît partagé ou rosé.</p>
+  <svg id="pi-vue" viewBox="270 60 360 180" role="img" aria-label="Piste vue du pilote"></svg>
+  <p><label>Pente d’approche <input type="range" id="pi-a" min="2" max="4" step="0.01" value="3"></label> <b id="pi-v"></b></p>
+  <div class="blk"><h3>Lire la piste</h3>
+    <p><b>27</b> : orientation magnétique d’environ 270°, divisée par dix.</p>
+    <p><b>Bandes de seuil</b> : 12 bandes correspondent à une piste large de 45 m (4 pour 18 m, 16 pour 60 m).</p>
+    <p><b>Point visé</b> : les deux grands rectangles blancs.</p>
+    <p><b>PAPI</b> : deux blancs et deux rouges sur la pente de 3° ; plus de blancs, trop haut ; plus de rouges, trop bas.</p>
+    <p>Dessin simplifié*.</p></div>
+</section>

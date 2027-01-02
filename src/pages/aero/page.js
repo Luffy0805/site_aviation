@@ -31,7 +31,7 @@
  const PL=[["Planeur de compétition",50,"#5fd0a0",'<path d="M-26 1Q-4-3 14-3Q24-2 24 1Q22 4 12 4Q-6 3-26 1ZM-26 1-29-12-23-12-19 0ZM-33-13H-19V-11H-33ZM-6 0 4-2 8 0-4 2Z"/>'],
   ["Airbus A320",17,"#ffb347",'<path d="M-26-3H16Q27-2 27 2Q25 5 17 5H-16L-26-1ZM-25-3-28-17-21-17-12-3ZM-27-1-33-4-22-1ZM-5 2-17 11-12 11 8 3Z"/><rect x="-3" y="5" width="12" height="5" rx="2.5"/>'],
   ["Cessna 172",9,"#4aa3ff",'<path d="M-22-1-4-4 0-8H10L15-3 22-2V4L12 6H-4L-22 1ZM-22-1-25-13-19-13-13-2Z"/><path d="M-8-10H13V-8H-8ZM24-9V11" stroke-width="1.6"/><path d="M4 5 2 11M16 5 18 11" stroke-width="1.4"/><circle cx="2" cy="12" r="2.4"/><circle cx="18" cy="12" r="2.4"/>'],
-  ["Concorde (basse vitesse)",4.5,"#ff7a7a",'<path d="M-28-2H16L34 3 16 3-24 4ZM-24-2-27-16-21-16-6-2ZM-22 3-10 7H8L18 3Z"/>']];
+  ["Concorde (basse vitesse)",4,"#ff7a7a",'<path d="M-28-2H16L34 3 16 3-24 4ZM-24-2-27-16-21-16-6-2ZM-22 3-10 7H8L18 3Z"/>']];
  const G=x=>270+(x-360)*(x-360)/5200,alt=u=>u<.8?1-u/.9:.111*Math.pow((1-u)/.2,2);
  let T0=null;const STARS=Array.from({length:50},(_,i)=>'<circle cx="'+(i*137%720)+'" cy="'+(i*61%210)+'" r="'+(i%3?.7:1.2)+'" fill="#cfe0f5" opacity=".5"/>').join("");
  function glide(t){const h=+$("aef").value;$("aefo").textContent=fr(h/1000,1)+" km";if(T0==null)T0=t;
